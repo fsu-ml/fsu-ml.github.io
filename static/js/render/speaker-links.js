@@ -23,24 +23,3 @@ export const renderSpeakerNameLinks = (talk = {}, className = "speaker-name-link
   }
   return joinFragments(speakers.map((speaker) => renderSpeakerNameLink(speaker, className)));
 };
-
-export const renderArchiveSpeakerLine = (talk = {}) => {
-  const speakers = getTalkSpeakers(talk);
-  if (!speakers.length) {
-    return `<a class="archive-talk-speaker" href="${escapeHtml(speakerProfileHref(talk))}">${escapeHtml(
-      talk.name || "Speaker TBA"
-    )}</a>`;
-  }
-
-  return joinFragments(
-    speakers.map((speaker) => {
-      const label =
-        speakers.length === 1 && speaker.title && speaker.hasProfile
-          ? `${speaker.name} · ${speaker.title}`
-          : speaker.name || "Speaker TBA";
-      return `<a class="archive-talk-speaker" href="${escapeHtml(speakerProfileHref(speaker))}">${escapeHtml(
-        label
-      )}</a>`;
-    })
-  );
-};

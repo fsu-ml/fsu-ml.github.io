@@ -17,8 +17,8 @@ export const flyerSeasonAnchorId = (seasonKey = "") =>
  *
  * Unlike the archive this deliberately includes upcoming talks: a flyer for a
  * talk that has not happened yet is the one people most want to find and
- * share. Semesters run newest first, but talks run in calendar order *within* a
- * semester, so a term reads as the run of posters in the order they go up.
+ * share. Semesters run newest first, and so do the talks within one, so the
+ * most recent poster is always at the top of the page.
  */
 export const groupFlyerTalksBySeason = (talks = []) => {
   const bySeason = new Map();
@@ -40,7 +40,7 @@ export const groupFlyerTalksBySeason = (talks = []) => {
       heading: formatSeasonHeading(seasonKey),
       anchorId: flyerSeasonAnchorId(seasonKey),
       talks: [...seasonTalks].sort((left, right) =>
-        (left.talkDate || "").localeCompare(right.talkDate || "")
+        (right.talkDate || "").localeCompare(left.talkDate || "")
       )
     }))
     .sort((left, right) => semesterSortKey(right.seasonKey) - semesterSortKey(left.seasonKey));

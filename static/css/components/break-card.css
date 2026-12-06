@@ -187,6 +187,93 @@
   opacity: 0;
 }
 
+/* ---------------------------------------------------------------------------
+   Break banner: the same postcard laid out wide for the schedule sections.
+   A dark card on a light page, scene beside the note; it stacks like the hero
+   card once its own width runs short.
+   -------------------------------------------------------------------------- */
+
+.break-banner {
+  container: break-card / inline-size;
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: left;
+}
+
+.break-card--banner {
+  --break-accent: var(--warm-gold);
+  --break-soft-gold: #f6d991;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  border: 1px solid rgba(206, 184, 136, 0.7);
+  border-radius: var(--radius);
+  background: linear-gradient(42deg, #0b1528 0%, #1c1026 42%, #6d1230 100%);
+  box-shadow: var(--shadow);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.break-card--banner .break-scene {
+  height: auto;
+  min-height: 250px;
+  border-right: 1px solid rgba(246, 201, 107, 0.4);
+  border-bottom: 0;
+}
+
+.break-card--banner .break-postcard-copy {
+  align-content: center;
+  padding: 30px 32px;
+}
+
+.break-card--banner .break-postmark {
+  top: 22px;
+  right: 24px;
+  width: 96px;
+  height: 96px;
+}
+
+.break-card--banner .break-kicker,
+.break-banner-title {
+  margin-right: 104px;
+}
+
+/* Section pages colour their headings by element, so this one needs the weight. */
+.break-card--banner .break-banner-title {
+  margin-block: 0;
+  color: var(--white);
+  letter-spacing: -0.015em;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  line-height: 1.18;
+}
+
+@container break-card (max-width: 620px) {
+  .break-card--banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .break-card--banner .break-scene {
+    height: 170px;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(246, 201, 107, 0.4);
+  }
+
+  .break-card--banner .break-postcard-copy {
+    padding: 22px 26px 26px;
+  }
+
+  .break-card--banner .break-postmark {
+    top: -54px;
+    width: 108px;
+    height: 108px;
+  }
+
+  .break-card--banner .break-kicker,
+  .break-banner-title {
+    margin-right: 112px;
+  }
+}
+
 /* Narrow card (phone). */
 @container break-card (max-width: 420px) {
   .break-scene {
@@ -202,11 +289,25 @@
     margin-right: 84px;
   }
 
-  .break-postmark {
+  .break-postmark,
+  .break-card--banner .break-postmark {
     top: -44px;
     right: 16px;
     width: 88px;
     height: 88px;
+  }
+
+  .break-card--banner .break-scene {
+    height: 140px;
+  }
+
+  .break-card--banner .break-postcard-copy {
+    padding: 20px 22px 22px;
+  }
+
+  .break-card--banner .break-kicker,
+  .break-banner-title {
+    margin-right: 84px;
   }
 }
 

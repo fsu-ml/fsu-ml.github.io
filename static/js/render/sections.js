@@ -20,7 +20,7 @@ import {
   statusLabel,
   statusReason
 } from "../data/talk-status.js";
-import { renderBreakCard, summariseEndedSemester } from "./break-card.js";
+import { renderBreakBanner, renderBreakCard, summariseEndedSemester } from "./break-card.js";
 import { renderSpeakerNameLinks } from "./speaker-links.js";
 import {
   statusClasses,
@@ -41,7 +41,7 @@ import { renderButton } from "./buttons.js";
 const footerLogoUrl = new URL("../../../images/FSU-Scientific-Computing.svg", import.meta.url).href;
 const findSection = (id) => pageData.sections.find((section) => section.id === id);
 
-const speakerInitials = (name = "") => {
+export const speakerInitials = (name = "") => {
   if (/\bTBA\b/i.test(name)) {
     return "?";
   }
@@ -278,8 +278,19 @@ const renderScheduleTable = (talks) => {
   `;
 };
 
-const renderBreakMarkup = (breakKind) =>
-  `<p class="schedule-break-message">${escapeHtml(getBreakMessage(breakKind))}</p>`;
+// What the break card and banner say about the semester just finished, or null
+// when there is no finished semester to describe.
+const breakSummary = (resolved) =>
+  summariseEndedSemester(resolved.allTalks, resolved.endedSeasonKey, {
+    mailHref: pageData.hero.content.buttons.find((button) => button.icon === "mail")?.href || ""
+  });
+
+const renderBreakMarkup = (resolved, headingLevel) => {
+  const summary = breakSummary(resolved);
+  return summary
+    ? renderBreakBanner(summary, { headingLevel })
+    : `<p class="schedule-break-message">${escapeHtml(getBreakMessage(resolved.breakKind))}</p>`;
+};
 
 const renderTalkCard = (speaker, details = {}) => {
   const badge = dateBadge(speaker.talkDate);
@@ -449,10 +460,7 @@ export const renderHero = async (templates) => {
     .join("");
 
   if (resolved?.status === "break") {
-    const mailButton = pageData.hero.content.buttons.find((button) => button.icon === "mail");
-    const summary = summariseEndedSemester(resolved.allTalks, resolved.endedSeasonKey, {
-      mailHref: mailButton?.href || ""
-    });
+    const summary = breakSummary(resolved);
     swapSeminarCard(
       summary
         ? renderBreakCard(summary)
@@ -646,7 +654,7 @@ export const renderSchedule = async () => {
     if (kicker) {
       kicker.textContent = "Seminar on Break";
     }
-    list.innerHTML = renderBreakMarkup(resolved.breakKind);
+    list.innerHTML = renderBreakMarkup(resolved, 3);
     return;
   }
 
@@ -819,7 +827,7 @@ export const renderFullSchedule = async () => {
     if (kicker) {
       kicker.textContent = "Seminar on Break";
     }
-    list.innerHTML = renderBreakMarkup(resolved.breakKind);
+    list.innerHTML = renderBreakMarkup(resolved, 2);
     return;
   }
 

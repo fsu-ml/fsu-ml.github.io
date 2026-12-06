@@ -113,15 +113,25 @@
 
 .archive-talk {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 16px 20px;
+  grid-template-columns: 72px minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 16px 24px;
   align-items: start;
-  padding: 18px;
+  padding: 20px 18px;
   border-bottom: 1px solid rgba(20, 32, 51, 0.08);
 }
 
 .archive-talk:last-child {
   border-bottom: 0;
+}
+
+.archive-talk-when {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.archive-talk-when .archive-materials {
+  margin: 0;
 }
 
 .archive-talk-date {
@@ -166,40 +176,107 @@
   line-height: 1.45;
 }
 
-.archive-talk-meta {
+.archive-talk-speakers {
   display: grid;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
+  padding-left: 20px;
+  border-left: 1px solid rgba(20, 32, 51, 0.08);
+}
+
+.archive-speakers-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.archive-speaker-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-speaker {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.archive-speaker-photo {
+  position: relative;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 2px solid rgba(206, 184, 136, 0.7);
+  border-radius: 50%;
+  background: var(--fsu-garnet);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+}
+
+.archive-speaker-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.archive-speaker-copy {
+  display: grid;
+  gap: 2px;
   min-width: 0;
 }
 
-.archive-talk-speaker-line {
-  margin: 0;
-  color: var(--fsu-garnet);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.4;
+.archive-speaker-line {
+  display: block;
+  line-height: 1.35;
 }
 
-.archive-talk-speaker {
+.archive-speaker-name {
   color: var(--fsu-garnet);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.3;
   text-decoration: none;
   text-decoration-color: rgba(120, 47, 64, 0.35);
   text-underline-offset: 3px;
 }
 
-.archive-talk-speaker:hover,
-.archive-talk-speaker:focus-visible {
+.archive-speaker-name:hover,
+.archive-speaker-name:focus-visible {
   text-decoration: underline;
+}
+
+.archive-speaker-role {
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.archive-speaker-home {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
 .archive-materials {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0;
+  margin: 12px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -224,6 +301,91 @@
 .archive-material-link:focus-visible {
   background: rgba(206, 184, 136, 0.4);
   border-color: rgba(193, 145, 62, 0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   Timeline
+
+   How a semester is laid out on /archive/: each talk hangs from a dot on a line
+   running down the term, and the speaker sits in a small card beside it. The
+   plain .archive-talk rules above are the base this builds on, and what
+   planning/archive-lab.html rearranges for its other structures.
+   -------------------------------------------------------------------------- */
+
+.archive-talk-list--timeline {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.archive-talk-list--timeline .archive-talk {
+  position: relative;
+  grid-template-columns: 64px minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 12px 24px;
+  padding: 0 0 26px 28px;
+  border-bottom: 0;
+}
+
+.archive-talk-list--timeline .archive-talk:last-child {
+  padding-bottom: 8px;
+}
+
+/* The line, and the dot each talk hangs from. */
+.archive-talk-list--timeline .archive-talk::before {
+  position: absolute;
+  top: 6px;
+  bottom: -6px;
+  left: 6px;
+  width: 2px;
+  background: rgba(120, 47, 64, 0.18);
+  content: "";
+}
+
+.archive-talk-list--timeline .archive-talk:last-child::before {
+  display: none;
+}
+
+.archive-talk-list--timeline .archive-talk::after {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--fsu-garnet);
+  border-radius: 50%;
+  background: var(--cream);
+  content: "";
+}
+
+/* A holiday, or an event with nobody presenting, is a pause on the line. */
+.archive-talk-list--timeline .archive-talk:not(:has(.archive-talk-speakers))::after {
+  border-color: var(--fsu-gold);
+}
+
+.archive-talk-list--timeline .archive-talk-date {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.archive-talk-list--timeline .archive-date-month {
+  font-size: 0.74rem;
+}
+
+.archive-talk-list--timeline .archive-date-day {
+  font-size: 1.05rem;
+}
+
+.archive-talk-list--timeline .archive-talk-speakers {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
 }
 
 .archive-empty {

@@ -538,7 +538,7 @@ column of `data/speakers.csv`, and open full size in a lightbox when clicked.
 
 They show up in four places, all from that one column:
 
-- **`/flyers/`** — every flyer, grouped by semester, newest semester first.
+- **`/flyers/`** — every flyer, grouped by semester, newest semester first and newest talk first within it.
 - **The talk card on `/schedule/`** — a *View flyer* chip.
 - **The talk on `/archive/`** — a *Flyer* chip beside the slides and video chips.
 - **The homepage hero card** — a *View flyer* chip, when the next talk has one.
@@ -645,8 +645,9 @@ On break, the hero card becomes a postcard (`static/js/render/break-card.js`): a
 scene for the season, "See you in Spring 2027", and a postmark with the finished
 semester's talk count. The counts come from `speakers.csv` — a talk counts if it was
 held (not a holiday row, not called off), a speaker if they have a profile. The schedule
-sections show the one-line "Taking a Break for the Winter…" message. Nothing needs
-editing to start or end a break; it follows from the rows.
+sections on the homepage and `/schedule/` show the same postcard laid out wide, saying
+the next schedule is on its way. Nothing needs editing to start or end a break; it
+follows from the rows.
 
 The next chronological non-break talk that is not cancelled or postponed is
 highlighted and tagged **Next up**. Talks already past within the displayed semester
@@ -654,7 +655,9 @@ render greyed out rather than disappearing. Called-off talks stay in the table,
 struck through — see [Cancelling or postponing a talk](#cancelling-or-postponing-a-talk).
 
 `/archive/` shows everything dated before today, grouped by season with the newest
-semester first, and turns the `materials` column into link chips.
+semester first, each semester drawn as a timeline. Each entry shows the talk, its `materials` as link chips, and a
+**Presented by** block: the speaker's photo (or initials), name, title and department
+from `speaker-profiles.csv`.
 
 So: to make a talk appear, add a future-dated row in the right season. To make the
 break message appear, simply have no future-dated rows.

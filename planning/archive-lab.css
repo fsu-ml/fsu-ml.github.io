@@ -1,0 +1,410 @@
+/* ===========================================================================
+   Archive row lab
+
+   Every structure is the live row's markup (static/js/render/archive.js)
+   rearranged here, scoped to .lab-look--<id>. To promote one, move its rules
+   into static/css/components/archive.css and turn the phone rules, which the
+   lab keys off body[data-lab-width="phone"], into the 620px media query in
+   static/css/responsive.css.
+   ======================================================================== */
+
+.lab-stages--wide {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1240px;
+}
+
+.lab-archive-frame {
+  min-width: 0;
+  padding: 0 16px;
+}
+
+body[data-lab-width="phone"] .lab-archive-frame {
+  width: 343px;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0;
+}
+
+/* The live phone layout, repeated for the lab's narrow frame: the site applies
+   it by viewport width, which the lab's toggle does not change. */
+body[data-lab-width="phone"] .lab-look .archive-talk {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+body[data-lab-width="phone"] .lab-look .archive-talk-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+body[data-lab-width="phone"] .lab-look .archive-talk-date {
+  width: fit-content;
+  grid-template-columns: auto auto;
+  grid-auto-flow: column;
+  gap: 6px;
+  padding: 6px 12px;
+}
+
+body[data-lab-width="phone"] .lab-look .archive-talk-speakers {
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(20, 32, 51, 0.08);
+  border-left: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   1 · Chips under the date
+   -------------------------------------------------------------------------- */
+
+.lab-look--rail .archive-talk {
+  grid-template-columns: 104px minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.lab-look--rail .archive-talk-when .archive-materials {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.lab-look--rail .archive-talk-when :is(.flyer-chip, .archive-material-link) {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+body[data-lab-width="phone"] .lab-look--rail .archive-talk-when .archive-materials {
+  flex-direction: row;
+}
+
+body[data-lab-width="phone"] .lab-look--rail .archive-talk-when :is(.flyer-chip, .archive-material-link) {
+  width: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   2 · Speaker first
+   -------------------------------------------------------------------------- */
+
+.lab-look--lead .archive-talk {
+  grid-template-columns: 72px minmax(0, 300px) minmax(0, 1fr);
+  grid-template-areas: "when who talk";
+}
+
+.lab-look--lead .archive-talk-when {
+  grid-area: when;
+}
+
+.lab-look--lead .archive-talk-main {
+  grid-area: talk;
+}
+
+.lab-look--lead .archive-talk-speakers {
+  grid-area: who;
+  padding: 0 20px 0 0;
+  border-right: 1px solid rgba(20, 32, 51, 0.08);
+  border-left: 0;
+}
+
+.lab-look--lead .archive-speakers-label {
+  display: none;
+}
+
+.lab-look--lead .archive-speaker {
+  grid-template-columns: 60px minmax(0, 1fr);
+}
+
+.lab-look--lead .archive-speaker-photo {
+  width: 60px;
+  height: 60px;
+  font-size: 0.95rem;
+}
+
+.lab-look--lead .archive-speaker-role {
+  display: block;
+}
+
+.lab-look--lead .archive-speaker-role > span {
+  display: none;
+}
+
+/* A holiday has no speaker, so its title takes the speaker's place. */
+.lab-look--lead .archive-talk:not(:has(.archive-talk-speakers)) {
+  grid-template-areas: "when talk talk";
+}
+
+body[data-lab-width="phone"] .lab-look--lead .archive-talk,
+body[data-lab-width="phone"] .lab-look--lead .archive-talk:not(:has(.archive-talk-speakers)) {
+  grid-template-areas: "when" "who" "talk";
+}
+
+body[data-lab-width="phone"] .lab-look--lead .archive-talk:not(:has(.archive-talk-speakers)) {
+  grid-template-areas: "when" "talk";
+}
+
+body[data-lab-width="phone"] .lab-look--lead .archive-talk-speakers {
+  padding: 0;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   3 · Byline
+   -------------------------------------------------------------------------- */
+
+.lab-look--byline .archive-talk,
+body[data-lab-width="phone"] .lab-look--byline .archive-talk {
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-areas:
+    "when title"
+    "when who"
+    "when status"
+    "when text"
+    "when chips";
+  gap: 8px 20px;
+}
+
+.lab-look--byline .archive-talk-when {
+  grid-area: when;
+  align-self: start;
+}
+
+.lab-look--byline .archive-talk-main {
+  display: contents;
+}
+
+.lab-look--byline .archive-talk-title {
+  grid-area: title;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.lab-look--byline .archive-talk-status {
+  grid-area: status;
+  margin: 0;
+}
+
+.lab-look--byline .archive-talk-description {
+  grid-area: text;
+  max-width: 78ch;
+}
+
+.lab-look--byline .archive-materials {
+  grid-area: chips;
+  margin: 2px 0 0;
+}
+
+.lab-look--byline .archive-talk-speakers,
+body[data-lab-width="phone"] .lab-look--byline .archive-talk-speakers {
+  grid-area: who;
+  padding: 0;
+  border: 0;
+}
+
+.lab-look--byline .archive-speakers-label {
+  display: none;
+}
+
+.lab-look--byline .archive-speaker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.lab-look--byline .archive-speaker {
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.lab-look--byline .archive-speaker-photo {
+  width: 32px;
+  height: 32px;
+  border-width: 1px;
+  font-size: 0.66rem;
+}
+
+.lab-look--byline .archive-speaker-copy {
+  display: block;
+  line-height: 1.35;
+}
+
+.lab-look--byline .archive-speaker-line {
+  display: inline;
+}
+
+.lab-look--byline .archive-speaker-home::before {
+  content: " · ";
+}
+
+body[data-lab-width="phone"] .lab-look--byline .archive-talk {
+  grid-template-columns: 1fr;
+  grid-template-areas: "when" "title" "who" "status" "text" "chips";
+}
+
+body[data-lab-width="phone"] .lab-look--byline .archive-speaker-home {
+  display: block;
+}
+
+body[data-lab-width="phone"] .lab-look--byline .archive-speaker-home::before {
+  content: none;
+}
+
+/* ---------------------------------------------------------------------------
+   4 · Cards
+   -------------------------------------------------------------------------- */
+
+.lab-look--cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 18px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.lab-look--cards .archive-talk,
+body[data-lab-width="phone"] .lab-look--cards .archive-talk {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.lab-look--cards .archive-talk-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+}
+
+.lab-look--cards .archive-talk-date {
+  width: fit-content;
+  grid-template-columns: auto auto;
+  grid-auto-flow: column;
+  gap: 6px;
+  padding: 6px 12px;
+}
+
+.lab-look--cards .archive-talk-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.lab-look--cards .archive-talk-speakers,
+body[data-lab-width="phone"] .lab-look--cards .archive-talk-speakers {
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(20, 32, 51, 0.08);
+  border-left: 0;
+}
+
+.lab-look--cards .archive-speakers-label {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   5 · Compact index
+   -------------------------------------------------------------------------- */
+
+.lab-look--index .archive-talk {
+  grid-template-columns: 78px minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 20px;
+  padding: 10px 18px;
+}
+
+.lab-look--index .archive-talk-date,
+body[data-lab-width="phone"] .lab-look--index .archive-talk-date {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.lab-look--index .archive-talk-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.lab-look--index .archive-talk-title {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.lab-look--index .archive-talk-description,
+.lab-look--index .archive-speakers-label,
+.lab-look--index .archive-speaker-home {
+  display: none;
+}
+
+.lab-look--index .archive-talk-status,
+.lab-look--index .archive-materials {
+  margin: 0;
+}
+
+.lab-look--index .archive-talk-speakers,
+body[data-lab-width="phone"] .lab-look--index .archive-talk-speakers {
+  padding: 0;
+  border: 0;
+}
+
+.lab-look--index .archive-speaker-list {
+  gap: 6px;
+}
+
+.lab-look--index .archive-speaker {
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.lab-look--index .archive-speaker-photo {
+  width: 28px;
+  height: 28px;
+  border-width: 1px;
+  font-size: 0.6rem;
+}
+
+.lab-look--index .archive-speaker-name {
+  font-size: 0.86rem;
+}
+
+.lab-look--index .archive-speaker-role {
+  font-size: 0.78rem;
+}
+
+body[data-lab-width="phone"] .lab-look--index .archive-talk {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 12px 16px;
+}
+
+/* ---------------------------------------------------------------------------
+   Live timeline at the lab's phone width (the site does this at 620px)
+   -------------------------------------------------------------------------- */
+
+body[data-lab-width="phone"] .archive-talk-list--timeline .archive-talk {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 0 0 26px 28px;
+}
+
+body[data-lab-width="phone"] .archive-talk-list--timeline .archive-talk-date {
+  display: flex;
+  width: auto;
+  padding: 0;
+}
+
+body[data-lab-width="phone"] .archive-talk-list--timeline .archive-talk-speakers {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+}

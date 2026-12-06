@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Archive row lab · FSU SC AI Seminar</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap"
+    >
+    <!-- The site's own sheet, so every structure inherits the real archive row.
+         break-card-lab.css is loaded only for the shared lab chrome. -->
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="break-card-lab.css">
+    <link rel="stylesheet" href="archive-lab.css">
+    <script type="module" src="archive-lab.js"></script>
+  </head>
+  <body class="lab-body">
+    <header class="lab-header">
+      <div class="lab-header-copy">
+        <p class="lab-kicker">Planning · prototype</p>
+        <h1>Archive row lab</h1>
+        <p class="lab-intro">
+          Structures for one talk on <code>/archive/</code>. Every structure is the site's
+          own row, drawn from the real <code>speakers.csv</code> and rearranged in CSS.
+          Structure 0 is what the site shows now.
+        </p>
+      </div>
+      <form class="lab-controls" data-lab-controls>
+        <fieldset class="lab-segment">
+          <legend>Rows</legend>
+          <label><input type="radio" name="rows" value="sample" checked><span>Sample</span></label>
+          <label><input type="radio" name="rows" value="semester"><span>Fall 2026</span></label>
+        </fieldset>
+        <fieldset class="lab-segment">
+          <legend>Width</legend>
+          <label><input type="radio" name="width" value="desktop" checked><span>Desktop</span></label>
+          <label><input type="radio" name="width" value="phone"><span>Phone 343</span></label>
+        </fieldset>
+      </form>
+    </header>
+    <main class="lab-stages lab-stages--wide" data-lab-stages>
+      <p class="lab-loading" role="status">Loading the archive.</p>
+    </main>
+  </body>
+</html>

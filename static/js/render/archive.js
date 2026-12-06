@@ -1,7 +1,8 @@
 import { groupPastTalksBySeason } from "../data/archive-schedule.js";
 import { loadSpeakersFromCsv } from "../data/speakers.js";
-import { isCalledOff } from "../data/talk-status.js";
-import { renderArchiveSpeakerLine } from "./speaker-links.js";
+import { isBreakEntry, isCalledOff } from "../data/talk-status.js";
+import { getTalkSpeakers, speakerProfileHref } from "../data/speakers.js";
+import { speakerInitials } from "./sections.js";
 import {
   statusClasses,
   statusDataAttrs,
@@ -55,7 +56,62 @@ const renderMaterials = (talk = {}) => {
   `;
 };
 
-const renderArchiveTalk = (talk) => {
+// Who gave the talk: portrait (or initials), linked name, then role and home
+// institution. Only listed profiles carry a role; anyone else is name-only.
+const renderArchiveSpeaker = (speaker = {}) => {
+  const name = speaker.name || "Speaker TBA";
+  const listed = Boolean(speaker.hasProfile);
+  const role = listed ? speaker.title : "";
+  const home = listed
+    ? [speaker.department, speaker.affiliation].filter(Boolean).join(", ")
+    : "";
+  const image = listed && speaker.image
+    ? `<img data-fade src="${escapeHtml(speaker.image)}" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove(); this.nextElementSibling.hidden = false;">`
+    : "";
+
+  return `
+    <li class="archive-speaker">
+      <span class="archive-speaker-photo" aria-hidden="true">
+        ${image}<span ${image ? "hidden" : ""}>${escapeHtml(speakerInitials(name))}</span>
+      </span>
+      <span class="archive-speaker-copy">
+        <span class="archive-speaker-line">
+          <a class="archive-speaker-name" href="${escapeHtml(speakerProfileHref(speaker))}">${escapeHtml(name)}</a>${
+            role ? `<span class="archive-speaker-role"><span aria-hidden="true"> · </span>${escapeHtml(role)}</span>` : ""
+          }
+        </span>
+        ${home ? `<span class="archive-speaker-home">${escapeHtml(home)}</span>` : ""}
+      </span>
+    </li>
+  `;
+};
+
+// A holiday row has nobody presenting, so it gets no speaker block.
+const renderArchiveSpeakers = (talk = {}) => {
+  if (isBreakEntry(talk)) {
+    return "";
+  }
+  // An event row with a placeholder name ("-") has nobody to show either.
+  const speakers = getTalkSpeakers(talk);
+  const list = (speakers.length ? speakers : [talk]).filter((speaker) =>
+    /\p{L}/u.test(speaker.name || "")
+  );
+  if (!list.length) {
+    return "";
+  }
+  return `
+    <div class="archive-talk-speakers">
+      <p class="archive-speakers-label">Presented by</p>
+      <ul class="archive-speaker-list">${list.map(renderArchiveSpeaker).join("")}</ul>
+    </div>
+  `;
+};
+
+// `chips` says where the flyer, slides and video chips sit: under the talk
+// description ("main"), or under the date ("date"). The site uses "main"; the
+// other placement is tried out in planning/archive-lab.html.
+export const renderArchiveTalk = (talk, { chips = "main" } = {}) => {
+  const materials = renderMaterials(talk);
   const badge = dateBadge(talk.talkDate);
   const description = talk.description
     ? `<p class="archive-talk-description">${escapeHtml(talk.description)}</p>`
@@ -63,20 +119,21 @@ const renderArchiveTalk = (talk) => {
 
   return `
     <article class="${["archive-talk", ...statusClasses(talk)].join(" ")}"${statusDataAttrs(talk)} data-reveal="up">
-      <div class="archive-talk-date">
-        <span class="sr-only">${escapeHtml(readableDate(talk.talkDate))}</span>
-        <span class="archive-date-month" aria-hidden="true">${escapeHtml(badge.month)}</span>
-        <span class="archive-date-day" aria-hidden="true">${escapeHtml(badge.day)}</span>
+      <div class="archive-talk-when">
+        <div class="archive-talk-date">
+          <span class="sr-only">${escapeHtml(readableDate(talk.talkDate))}</span>
+          <span class="archive-date-month" aria-hidden="true">${escapeHtml(badge.month)}</span>
+          <span class="archive-date-day" aria-hidden="true">${escapeHtml(badge.day)}</span>
+        </div>
+        ${chips === "date" ? materials : ""}
       </div>
       <div class="archive-talk-main">
         <h3 class="archive-talk-title">${statusTitleMarkup(talk, talk.talkTitle || "Talk TBA")}</h3>
         ${isCalledOff(talk) ? `<p class="archive-talk-status">${statusTagMarkup(talk)}${statusReasonMarkup(talk)}</p>` : ""}
         ${description}
+        ${chips === "date" ? "" : materials}
       </div>
-      <div class="archive-talk-meta">
-        <p class="archive-talk-speaker-line">${renderArchiveSpeakerLine(talk)}</p>
-        ${renderMaterials(talk)}
-      </div>
+      ${renderArchiveSpeakers(talk)}
     </article>
   `;
 };
@@ -87,8 +144,8 @@ const renderSemesterSection = (semester) => `
       <h2 id="${escapeHtml(semester.anchorId)}-title">${escapeHtml(semester.heading)}</h2>
       <p class="archive-semester-count">${escapeHtml(formatSemesterCount(semester.talks))}</p>
     </header>
-    <div class="archive-talk-list">
-      ${semester.talks.map(renderArchiveTalk).join("")}
+    <div class="archive-talk-list archive-talk-list--timeline">
+      ${semester.talks.map((talk) => renderArchiveTalk(talk)).join("")}
     </div>
   </section>
 `;

@@ -86,16 +86,16 @@ const WINTER_FLAKES = [
   [498, 2.5, 3.2], [528, 2, 0.4]
 ];
 
-const winterScene = () => `
+const winterScene = (uid = "") => `
   <svg class="break-scene-art" viewBox="0 0 540 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="bk-sky-winter" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="bk-sky-winter${uid}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#071226"></stop>
         <stop offset="0.55" stop-color="#231335"></stop>
         <stop offset="1" stop-color="#5a1a38"></stop>
       </linearGradient>
     </defs>
-    <rect width="540" height="170" fill="url(#bk-sky-winter)"></rect>
+    <rect width="540" height="170" fill="url(#bk-sky-winter${uid})"></rect>
     <g class="break-stars" fill="#fff">
       ${WINTER_STARS.map(
         ([x, y, r], index) => `<circle cx="${x}" cy="${y}" r="${r}" style="--i:${index}"></circle>`
@@ -121,29 +121,29 @@ const SUMMER_GLINTS = [
   [118, 78], [126, 50], [134, 92], [143, 40], [152, 66], [161, 30]
 ];
 
-const summerScene = () => `
+const summerScene = (uid = "") => `
   <svg class="break-scene-art" viewBox="0 0 540 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="bk-sky-summer" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="bk-sky-summer${uid}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#2a0712"></stop>
         <stop offset="0.42" stop-color="#74233a"></stop>
         <stop offset="0.8" stop-color="#cf6a3e"></stop>
         <stop offset="1" stop-color="#f4b85c"></stop>
       </linearGradient>
-      <linearGradient id="bk-sea-summer" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="bk-sea-summer${uid}" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#8a3040"></stop>
         <stop offset="1" stop-color="#1c0b1b"></stop>
       </linearGradient>
-      <radialGradient id="bk-glow-summer" cx="0.5" cy="0.5" r="0.5">
+      <radialGradient id="bk-glow-summer${uid}" cx="0.5" cy="0.5" r="0.5">
         <stop offset="0" stop-color="#fde6ae" stop-opacity="0.75"></stop>
         <stop offset="1" stop-color="#fde6ae" stop-opacity="0"></stop>
       </radialGradient>
     </defs>
-    <rect width="540" height="112" fill="url(#bk-sky-summer)"></rect>
-    <circle cx="350" cy="110" r="92" fill="url(#bk-glow-summer)"></circle>
+    <rect width="540" height="112" fill="url(#bk-sky-summer${uid})"></rect>
+    <circle cx="350" cy="110" r="92" fill="url(#bk-glow-summer${uid})"></circle>
     <circle class="break-sun" cx="350" cy="110" r="34" fill="#fde6ae"></circle>
     <path d="M214 52q7-6 13 0q6-6 13 0M258 38q5-4 10 0q5-4 10 0" fill="none" stroke="#2a0712" stroke-width="1.6" stroke-linecap="round" opacity="0.7"></path>
-    <rect y="112" width="540" height="58" fill="url(#bk-sea-summer)"></rect>
+    <rect y="112" width="540" height="58" fill="url(#bk-sea-summer${uid})"></rect>
     <g class="break-glints" fill="#fbd98a">
       ${SUMMER_GLINTS.map(
         ([y, width], index) =>
@@ -158,15 +158,15 @@ const summerScene = () => `
     <path d="M0 170V158Q40 150 96 156T190 170Z" fill="#17060e"></path>
   </svg>`;
 
-const postmark = (c) => {
+const postmark = (c, uid = "") => {
   const ring = `FSU SC AI SEMINAR · ${c.ended.toUpperCase()} · `;
   return `
   <svg class="break-postmark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-    <defs><path id="bk-postmark-arc" d="M13.5 50a36.5 36.5 0 1 1 73 0a36.5 36.5 0 1 1-73 0"></path></defs>
+    <defs><path id="bk-postmark-arc${uid}" d="M13.5 50a36.5 36.5 0 1 1 73 0a36.5 36.5 0 1 1-73 0"></path></defs>
     <circle class="break-postmark-disc" cx="50" cy="50" r="48"></circle>
     <circle class="break-postmark-ring" cx="50" cy="50" r="46"></circle>
     <circle class="break-postmark-ring" cx="50" cy="50" r="28"></circle>
-    <text class="break-postmark-arc"><textPath href="#bk-postmark-arc" textLength="226" lengthAdjust="spacing">${escapeHtml(
+    <text class="break-postmark-arc"><textPath href="#bk-postmark-arc${uid}" textLength="226" lengthAdjust="spacing">${escapeHtml(
       ring
     )}</textPath></text>
     <text class="break-postmark-num" x="50" y="55" text-anchor="middle">${c.talkCount}</text>
@@ -193,6 +193,35 @@ export const renderBreakCard = (c) => {
       <div class="break-actions">
         ${action(`${c.ended} archive`, c.archiveHref)}
         ${action("Join the mailing list", c.mailHref)}
+      </div>
+    </div>
+  </div>`;
+};
+
+/**
+ * The same postcard laid out wide, for the schedule sections on a light page:
+ * scene on one side, the note on the other. `uid` keeps its SVG gradient ids
+ * apart from the hero card's when both are on the homepage.
+ */
+export const renderBreakBanner = (c, { headingLevel = 3, uid = "-banner" } = {}) => {
+  const kind = c.kind === "summer" ? "summer" : "winter";
+  const heading = `h${headingLevel}`;
+  const recap = c.talkCount
+    ? ` In the meantime, all ${plural(c.talkCount, "talk")} from ${escapeHtml(c.ended)} are in the archive.`
+    : "";
+  return `
+  <div class="break-banner" data-reveal="up">
+    <div class="break-card break-card--banner" data-break="${kind}">
+      <div class="break-scene">${kind === "winter" ? winterScene(uid) : summerScene(uid)}</div>
+      <div class="break-postcard-copy">
+        ${c.talkCount ? postmark(c, uid) : ""}
+        <p class="break-kicker">${glyph(GLYPH_PATHS[kind])}<span>${BREAK_LABELS[kind]}</span></p>
+        <${heading} class="break-banner-title">The ${escapeHtml(c.next)} schedule is on its way</${heading}>
+        <p class="break-postcard-line">Talks will be listed here as soon as they are confirmed.${recap}</p>
+        <div class="break-actions">
+          ${action(`${c.ended} archive`, c.archiveHref)}
+          ${action("Join the mailing list", c.mailHref)}
+        </div>
       </div>
     </div>
   </div>`;

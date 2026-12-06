@@ -329,12 +329,41 @@
     gap: 12px;
   }
 
+  .archive-talk-speakers {
+    padding: 12px 0 0;
+    border-top: 1px solid rgba(20, 32, 51, 0.08);
+    border-left: 0;
+  }
+
+  .archive-talk-when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+  }
+
   .archive-talk-date {
     width: fit-content;
     grid-template-columns: auto auto;
     grid-auto-flow: column;
     gap: 6px;
     padding: 6px 12px;
+  }
+
+  .archive-talk-list--timeline .archive-talk {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 0 26px 28px;
+  }
+
+  .archive-talk-list--timeline .archive-talk-date {
+    width: auto;
+    padding: 0;
+  }
+
+  .archive-talk-list--timeline .archive-talk-speakers {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
   }
 
   .archive-semester:nth-child(odd) {
