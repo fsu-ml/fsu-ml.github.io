@@ -20,6 +20,7 @@ import {
   statusLabel,
   statusReason
 } from "../data/talk-status.js";
+import { renderBreakCard, summariseEndedSemester } from "./break-card.js";
 import { renderSpeakerNameLinks } from "./speaker-links.js";
 import {
   statusClasses,
@@ -139,6 +140,7 @@ const loadResolvedSchedule = async () => {
 
   return {
     ...resolved,
+    allTalks: eligible,
     seasonTalks: talksForSeason(resolved.seasonKey),
     rosterSeasonKey,
     rosterTalks: calendarSeasonTalks.length ? calendarSeasonTalks : talksForSeason(resolved.seasonKey)
@@ -447,12 +449,20 @@ export const renderHero = async (templates) => {
     .join("");
 
   if (resolved?.status === "break") {
-    swapSeminarCard(`
+    const mailButton = pageData.hero.content.buttons.find((button) => button.icon === "mail");
+    const summary = summariseEndedSemester(resolved.allTalks, resolved.endedSeasonKey, {
+      mailHref: mailButton?.href || ""
+    });
+    swapSeminarCard(
+      summary
+        ? renderBreakCard(summary)
+        : `
       <div class="seminar-card-body">
         <p class="seminar-label">${icon("calendar")}<span>${escapeHtml(nextSeminarLabel())}</span></p>
         <p class="seminar-description schedule-break-message">${escapeHtml(getBreakMessage(resolved.breakKind))}</p>
       </div>
-    `);
+    `
+    );
     return;
   }
 

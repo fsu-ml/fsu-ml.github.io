@@ -120,6 +120,18 @@ export const formatSeasonHeading = (seasonKey = "") => {
   return `${parsed.term} ${parsed.year}`;
 };
 
+const seasonOrder = (key = "") => {
+  const parsed = parseSeason(key);
+  return parsed ? parsed.year * 10 + (parsed.term === "Spring" ? 1 : 2) : -1;
+};
+
+const latestPastSeasonKey = (talks = [], today = new Date()) =>
+  talks
+    .filter((talk) => talk.talkDate && parseSeason(talk.season) && !isUpcoming(talk.talkDate, today))
+    .map((talk) => talk.season)
+    .sort((left, right) => seasonOrder(left) - seasonOrder(right))
+    .pop() || "";
+
 export const resolveDisplaySemester = (talks = [], today = new Date()) => {
   const calendar = getCalendarSemester(today);
   const currentKey = calendar.seasonKey;
@@ -145,11 +157,17 @@ export const resolveDisplaySemester = (talks = [], today = new Date()) => {
     };
   }
 
-  const breakKind = calendar.term === "Spring" ? "summer" : "winter";
+  // The break is named for the semester it follows - the latest one with a
+  // talk already behind it - not for the calendar. From Dec 21 the calendar
+  // semester is already Spring, and going by that called the winter break
+  // "summer" until the Spring rows were added.
+  const endedSeasonKey = latestPastSeasonKey(talks, today) || currentKey;
+  const breakKind = parseSeason(endedSeasonKey)?.term === "Fall" ? "winter" : "summer";
   return {
     seasonKey: currentKey,
     talks: [],
     status: "break",
-    breakKind
+    breakKind,
+    endedSeasonKey
   };
 };

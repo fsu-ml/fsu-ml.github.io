@@ -1,0 +1,956 @@
+/* ===========================================================================
+   Break card lab
+
+   Lab chrome first, then the looks that have not been promoted. Each is written
+   against the site's tokens so it can move into static/css/components/ as is.
+   ======================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Lab chrome
+   -------------------------------------------------------------------------- */
+
+.lab-body {
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.lab-header {
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 18px clamp(16px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(248, 244, 237, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.lab-header-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.lab-kicker {
+  margin: 0 0 4px;
+  color: var(--fsu-garnet);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lab-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.lab-intro {
+  max-width: 62ch;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lab-intro code {
+  font-size: 0.86em;
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+}
+
+.lab-segment {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lab-segment legend {
+  margin-bottom: 4px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lab-segment label {
+  position: relative;
+  cursor: pointer;
+}
+
+.lab-segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lab-segment span {
+  display: block;
+  min-height: 38px;
+  padding: 9px 14px;
+  border: 1px solid rgba(20, 32, 51, 0.22);
+  background: var(--white);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lab-segment label:first-of-type span {
+  border-radius: 7px 0 0 7px;
+}
+
+.lab-segment label:last-of-type span {
+  border-left: 0;
+  border-radius: 0 7px 7px 0;
+}
+
+.lab-segment input:checked + span {
+  border-color: var(--fsu-garnet);
+  background: var(--fsu-garnet);
+  color: var(--white);
+}
+
+.lab-segment input:focus-visible + span,
+.lab-replay:focus-visible {
+  outline: 2px solid var(--fsu-garnet);
+  outline-offset: 2px;
+}
+
+.lab-replay {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid rgba(20, 32, 51, 0.22);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lab-stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr));
+  gap: 36px 28px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px clamp(0px, 3vw, 40px) 72px;
+}
+
+.lab-loading {
+  margin: 0;
+  padding: 0 16px;
+  color: var(--muted);
+}
+
+.lab-stage {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lab-stage-head {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 0 16px;
+}
+
+.lab-stage-num {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fsu-garnet);
+  color: var(--white);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.lab-stage-head h2 {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.lab-stage-head p {
+  max-width: 64ch;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* A slice of the real hero: same banner, same overlay, cropped to the garnet
+   side where the card sits. */
+.lab-backdrop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  padding: 44px 16px;
+  border-radius: var(--radius);
+  background: var(--deep-navy);
+  overflow: hidden;
+}
+
+.lab-backdrop-media,
+.lab-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.lab-backdrop-media {
+  background: url("/images/banner-wide-half-dark.webp") 78% center / cover;
+  opacity: 0.94;
+}
+
+.lab-backdrop-overlay {
+  background:
+    linear-gradient(90deg, rgba(8, 16, 30, 0.72) 0%, rgba(70, 8, 23, 0.46) 55%, rgba(8, 6, 13, 0.66) 100%),
+    radial-gradient(circle at 60% 42%, rgba(162, 14, 53, 0.42), transparent 46%);
+}
+
+.lab-backdrop .next-seminar {
+  position: relative;
+  width: min(100%, 540px);
+}
+
+[data-lab-width="phone"] .lab-backdrop .next-seminar {
+  width: min(100%, 343px);
+  border-radius: 12px;
+}
+
+/* responsive.css tightens the card by viewport; the phone toggle has to do the
+   same by hand because the viewport has not changed. */
+[data-lab-width="phone"] .lab-backdrop .seminar-card-body:not(.break-card--postcard) {
+  padding: 22px;
+}
+
+[data-lab-width="phone"] .lab-backdrop .seminar-title {
+  font-size: 1.35rem;
+}
+
+/* The controls only follow the scroll where the header is one short row. */
+@media (min-width: 1100px) {
+  .lab-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .lab-stage {
+    scroll-margin-top: 130px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-stages {
+    padding-inline: 0;
+  }
+
+  .lab-backdrop {
+    border-radius: 0;
+  }
+}
+
+/* ===========================================================================
+   Break card looks still in the lab
+
+   The postcard went live: it and the shared pieces (.break-card, .break-glyph,
+   .break-kicker, .break-action) now live in
+   static/css/components/break-card.css, which this page loads with the site.
+   ======================================================================== */
+
+.next-seminar {
+  container: break-card / inline-size;
+}
+
+.break-link {
+  color: var(--break-soft-gold);
+  font-weight: 600;
+  text-decoration-color: rgba(246, 201, 107, 0.48);
+  text-underline-offset: 4px;
+}
+
+.break-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.break-link:focus-visible,
+.break-reel-item:focus-visible {
+  outline: 2px solid var(--fsu-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.break-link-arrow .break-glyph {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  transition: translate var(--dur-base) var(--ease-spring);
+}
+
+.break-link-arrow:hover .break-glyph {
+  translate: 3px 0;
+}
+
+/* ---------------------------------------------------------------------------
+   1. Semester wrap
+   -------------------------------------------------------------------------- */
+
+.break-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid rgba(246, 201, 107, 0.3);
+}
+
+.break-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding: 14px 0 13px 18px;
+  border-left: 1px solid rgba(246, 201, 107, 0.18);
+}
+
+.break-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.break-stat dt {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.break-stat dd {
+  margin: 0;
+  color: var(--break-soft-gold);
+  font-size: clamp(2rem, 9cqi, 2.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.break-card--wrap .seminar-label .break-glyph,
+.break-card--reel .seminar-label .break-glyph,
+.break-card--rail .seminar-label .break-glyph {
+  color: #4b1020;
+}
+
+/* ---------------------------------------------------------------------------
+   2. Intermission
+   -------------------------------------------------------------------------- */
+
+.break-rail-wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.break-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 76px;
+  align-items: center;
+  height: 34px;
+}
+
+.break-rail-done,
+.break-rail-next {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.break-rail-done::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(206, 184, 136, 0.3), var(--fsu-gold));
+  translate: 0 -50%;
+}
+
+.break-rail-slot {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  height: 100%;
+  place-items: center;
+}
+
+.break-rail-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--fsu-gold);
+  transition: scale var(--dur-base) var(--ease-spring);
+}
+
+.break-rail-dot.is-off {
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.break-rail-dot.is-last {
+  width: 14px;
+  height: 14px;
+  background: var(--break-soft-gold);
+  box-shadow: 0 0 0 4px rgba(246, 201, 107, 0.22);
+}
+
+.break-rail-slot:hover .break-rail-dot {
+  scale: 1.5;
+}
+
+.break-rail-pause {
+  position: relative;
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+.break-rail-pause::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  left: 4px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.3);
+  translate: 0 -50%;
+}
+
+.break-rail-badge {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--break-accent);
+  border-radius: 50%;
+  background: #1b1026;
+  color: var(--break-accent);
+}
+
+.break-rail-badge .break-glyph {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+}
+
+.break-rail-next {
+  justify-content: space-between;
+  padding-left: 6px;
+}
+
+.break-rail-dot.is-next {
+  border: 2px solid var(--fsu-gold);
+  background: transparent;
+}
+
+.break-rail-dot.is-next:nth-child(2) { opacity: 0.6; }
+.break-rail-dot.is-next:nth-child(3) { opacity: 0.3; }
+
+.break-rail-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.8rem;
+}
+
+.break-rail-legend span:last-child {
+  text-align: right;
+}
+
+.break-rail-legend strong {
+  display: block;
+  color: var(--white);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.break-readout {
+  min-height: 1.45em;
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--break-soft-gold);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   4. Catch up
+   -------------------------------------------------------------------------- */
+
+.break-reel {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid rgba(246, 201, 107, 0.3);
+  list-style: none;
+}
+
+.break-reel li + li {
+  border-top: 1px solid rgba(246, 201, 107, 0.16);
+}
+
+.break-reel-item {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 16px;
+  gap: 14px;
+  align-items: center;
+  margin-inline: -10px;
+  padding: 12px 10px;
+  border-radius: 6px;
+  color: var(--white);
+  text-decoration: none;
+  transition: background-color var(--dur-base) var(--ease-out-soft);
+}
+
+.break-reel-item:hover {
+  background: rgba(246, 201, 107, 0.1);
+}
+
+.break-reel-photo {
+  position: relative;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 2px solid rgba(246, 201, 107, 0.6);
+  border-radius: 50%;
+  background: var(--fsu-garnet);
+  font-size: 0.8rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.break-reel-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.break-reel-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.break-reel-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.break-reel-meta {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.break-reel-arrow {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  color: var(--fsu-gold);
+  transition: translate var(--dur-base) var(--ease-spring);
+}
+
+.break-reel-item:hover .break-reel-arrow {
+  translate: 3px 0;
+}
+
+/* ---------------------------------------------------------------------------
+   5. Marquee
+   -------------------------------------------------------------------------- */
+
+.seminar-card-body.break-card--marquee {
+  gap: 12px;
+  padding-block: 30px 24px;
+  overflow: hidden;
+}
+
+.break-watermark {
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 300px;
+  height: 300px;
+  fill: none;
+  stroke: var(--break-accent);
+  stroke-width: 0.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* The watermark is decoration, not a row: it must not take the row entrance
+   or its place in the stagger. */
+.js-motion .break-card > .break-watermark {
+  animation: none;
+}
+
+.break-marquee {
+  position: relative;
+  display: grid;
+  margin: 6px 0 0;
+  font-size: clamp(3rem, 19cqi, 5.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+.break-marquee-pre {
+  margin-bottom: 0.5em;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.24em;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.break-marquee-term {
+  width: fit-content;
+  background: linear-gradient(100deg, #ceb888 0%, #f6d991 38%, #fff6dc 50%, #f6d991 62%, #ceb888 100%) 100% 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.break-marquee-year {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(246, 217, 145, 0.9);
+}
+
+.break-marquee-sub {
+  position: relative;
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.94rem;
+}
+
+.break-marquee-foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(246, 201, 107, 0.3);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.break-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+/* ---------------------------------------------------------------------------
+   6. Ticket
+   -------------------------------------------------------------------------- */
+
+.break-ticket {
+  --stub: 142px;
+  --notch: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--stub);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f6ebcf 0%, #e4cf9d 58%, #ceb888 100%);
+  color: var(--fsu-garnet-deep);
+  /* Two punched half-circles where the stub tears off. */
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 97%, #000),
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 97%, #000);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 97%, #000),
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 97%, #000);
+  mask-composite: intersect;
+}
+
+.break-ticket-main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px 22px;
+}
+
+.break-ticket-over {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--fsu-garnet);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.break-ticket-over .break-glyph {
+  width: 15px;
+  height: 15px;
+  flex-basis: 15px;
+}
+
+.break-ticket-title {
+  margin: 0;
+  color: var(--fsu-garnet-deep);
+  font-size: clamp(1.7rem, 8.4cqi, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.break-ticket-title span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--fsu-garnet);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.break-ticket-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(42, 7, 18, 0.2);
+}
+
+.break-ticket-fields dt {
+  color: rgba(42, 7, 18, 0.7);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.break-ticket-fields dd {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.break-ticket-stub {
+  display: grid;
+  align-content: space-between;
+  gap: 10px;
+  justify-items: center;
+  padding: 20px 16px 18px;
+  border-left: 2px dashed rgba(42, 7, 18, 0.34);
+  text-align: center;
+}
+
+.break-ticket-stub-over {
+  margin: 0;
+  color: var(--fsu-garnet);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.break-ticket-stub-num {
+  display: grid;
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.break-ticket-stub-num span {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.break-ticket-bars {
+  display: flex;
+  width: 100%;
+  height: 24px;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.break-ticket-bars span {
+  flex: 0 0 calc(var(--w) * 1.5px);
+  background: var(--fsu-garnet-deep);
+}
+
+.break-ticket-bars .is-gap {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   Narrow card (phone)
+   -------------------------------------------------------------------------- */
+
+@container break-card (max-width: 420px) {
+  .break-stat {
+    padding-left: 12px;
+  }
+
+  .break-rail {
+    grid-template-columns: minmax(0, 1fr) 46px 54px;
+  }
+
+  .break-rail-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .break-rail-dot.is-last {
+    width: 12px;
+    height: 12px;
+  }
+
+  .break-watermark {
+    top: -60px;
+    right: -80px;
+    width: 240px;
+    height: 240px;
+  }
+
+  /* The stub drops under the ticket and tears off along a horizontal line. */
+  .break-ticket {
+    --stub-height: 78px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto var(--stub-height);
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub-height)), #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub-height)), #0000 97%, #000);
+    -webkit-mask-composite: source-in;
+    mask:
+      radial-gradient(circle var(--notch) at 0 calc(100% - var(--stub-height)), #0000 97%, #000),
+      radial-gradient(circle var(--notch) at 100% calc(100% - var(--stub-height)), #0000 97%, #000);
+    mask-composite: intersect;
+  }
+
+  .break-ticket-main {
+    padding: 18px;
+  }
+
+  .break-ticket-stub {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 14px;
+    justify-items: start;
+    padding: 0 18px;
+    border-top: 2px dashed rgba(42, 7, 18, 0.34);
+    border-left: 0;
+    text-align: left;
+  }
+
+  .break-ticket-stub-num {
+    grid-auto-flow: column;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 1.9rem;
+  }
+
+  .break-ticket-stub-num span {
+    margin-top: 0;
+  }
+
+  .break-ticket-bars {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient motion. Everything above is complete without it.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .break-rail-dot.is-next:first-child {
+    animation: break-pulse 2400ms var(--ease-out-soft) infinite;
+  }
+
+  .break-watermark {
+    animation: break-turn 160s linear infinite;
+  }
+
+  .break-marquee-term {
+    animation: break-sheen 7s var(--ease-out-soft) 900ms infinite;
+  }
+}
+
+@keyframes break-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(246, 201, 107, 0.5);
+  }
+  60% {
+    box-shadow: 0 0 0 7px rgba(246, 201, 107, 0);
+  }
+}
+
+@keyframes break-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes break-sheen {
+  0%,
+  45% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Break card lab · FSU SC AI Seminar</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap"
+    >
+    <!-- The site's own sheet, so every look inherits the real card, tokens and
+         motion. The lab sheet only adds the break-card looks and the lab chrome. -->
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="break-card-lab.css">
+    <script type="module" src="break-card-lab.js"></script>
+  </head>
+  <body class="lab-body">
+    <header class="lab-header">
+      <div class="lab-header-copy">
+        <p class="lab-kicker">Planning · prototype</p>
+        <h1>Break card lab</h1>
+        <p class="lab-intro">
+          Looks for the hero card between semesters. Every look is drawn from the real
+          <code>speakers.csv</code>: the semester that just ended, and the one after it.
+          Nothing here is wired into the site yet.
+        </p>
+      </div>
+      <form class="lab-controls" data-lab-controls>
+        <fieldset class="lab-segment">
+          <legend>Break</legend>
+          <label><input type="radio" name="break" value="winter" checked><span>Winter</span></label>
+          <label><input type="radio" name="break" value="summer"><span>Summer</span></label>
+        </fieldset>
+        <fieldset class="lab-segment">
+          <legend>Card width</legend>
+          <label><input type="radio" name="width" value="desktop" checked><span>Desktop 540</span></label>
+          <label><input type="radio" name="width" value="phone"><span>Phone 343</span></label>
+        </fieldset>
+        <button class="lab-replay" type="button" data-lab-replay>Replay motion</button>
+      </form>
+    </header>
+    <main class="lab-stages" data-lab-stages>
+      <p class="lab-loading" role="status">Loading the schedule.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,268 @@
+/* ---------------------------------------------------------------------------
+   Break card
+
+   The hero card between semesters (render/break-card.js): a drawn scene for
+   the break over a short note, with a postmark carrying the finished
+   semester's talk count. It replaces the talk card whenever no talk is
+   scheduled, and sits inside .next-seminar, so seasonal themes still stack on
+   top of it like any other card.
+   -------------------------------------------------------------------------- */
+
+/* Selectors carry .seminar-card-body so they outrank the card's own grid and
+   the padding responsive.css sets on it. The card is 540px beside the hero
+   copy and 343px on a phone, so it sizes itself by its own width. */
+.seminar-card-body.break-card {
+  /* One cool accent for winter, the site's warm gold for summer. Used on
+     glyphs and hairlines only; the brand colours carry everything else. */
+  --break-accent: var(--warm-gold);
+  --break-soft-gold: #f6d991;
+  position: relative;
+  container: break-card / inline-size;
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+}
+
+.break-card[data-break="winter"] {
+  --break-accent: #bfe0f5;
+}
+
+.break-glyph {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.break-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--fsu-gold);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.break-kicker .break-glyph {
+  color: var(--break-accent);
+}
+
+.break-action:focus-visible {
+  outline: 2px solid var(--fsu-gold);
+  outline-offset: 2px;
+}
+
+.break-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.break-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(246, 201, 107, 0.44);
+  border-radius: 7px;
+  background: rgba(246, 201, 107, 0.1);
+  color: var(--break-soft-gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-base) var(--ease-out-soft),
+    border-color var(--dur-base) var(--ease-out-soft),
+    color var(--dur-base) var(--ease-out-soft);
+}
+
+.break-action .break-glyph {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  transition: translate var(--dur-base) var(--ease-spring);
+}
+
+.break-action:hover {
+  border-color: var(--fsu-gold);
+  background: var(--fsu-gold);
+  color: #2b0d15;
+}
+
+.break-action:hover .break-glyph {
+  translate: 3px 0;
+}
+
+/* The scene, then the note, on the same keyframes the talk card uses. */
+.js-motion .break-card > :nth-child(1) { animation-delay: 60ms; }
+.js-motion .break-card > :nth-child(2) { animation-delay: 180ms; }
+
+.seminar-card-body.break-card--postcard {
+  gap: 0;
+  padding: 0;
+}
+
+.break-scene {
+  height: 170px;
+  border-bottom: 1px solid rgba(246, 201, 107, 0.4);
+  overflow: hidden;
+}
+
+.break-scene-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.break-postcard-copy {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 22px 26px 26px;
+}
+
+.break-postcard-copy .break-kicker,
+.break-postcard-copy .seminar-title {
+  margin-right: 112px;
+}
+
+.break-postcard-line {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.break-postmark {
+  position: absolute;
+  top: -54px;
+  right: 24px;
+  width: 108px;
+  height: 108px;
+  rotate: -9deg;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+.break-postmark-disc {
+  fill: #2a0712;
+}
+
+.break-postmark-ring {
+  fill: none;
+  stroke: var(--fsu-gold);
+  stroke-width: 1.2;
+}
+
+.break-postmark-arc {
+  fill: var(--fsu-gold);
+  font-size: 7.6px;
+  font-weight: 700;
+}
+
+.break-postmark-num {
+  fill: var(--break-soft-gold);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.break-postmark-unit {
+  fill: var(--fsu-gold);
+  font-size: 6.4px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.break-stars circle {
+  opacity: 0.8;
+}
+
+.break-snow circle {
+  opacity: 0;
+}
+
+/* Narrow card (phone). */
+@container break-card (max-width: 420px) {
+  .break-scene {
+    height: 140px;
+  }
+
+  .break-postcard-copy {
+    padding: 20px 22px 22px;
+  }
+
+  .break-postcard-copy .break-kicker,
+  .break-postcard-copy .seminar-title {
+    margin-right: 84px;
+  }
+
+  .break-postmark {
+    top: -44px;
+    right: 16px;
+    width: 88px;
+    height: 88px;
+  }
+}
+
+/* Ambient motion. The scene is complete without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .break-stars circle {
+    animation: break-twinkle 4200ms ease-in-out infinite;
+    animation-delay: calc(var(--i) * -530ms);
+  }
+
+  .break-snow circle {
+    animation: break-snowfall var(--fall, 10s) linear infinite;
+    animation-delay: calc(var(--delay) * -1);
+  }
+
+  .break-glints rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: break-glint 3600ms ease-in-out infinite;
+    animation-delay: calc(var(--i) * -600ms);
+  }
+}
+
+@keyframes break-twinkle {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes break-snowfall {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  8%,
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--drift, 0) 168px;
+  }
+}
+
+@keyframes break-glint {
+  0%,
+  100% {
+    opacity: 0.75;
+    scale: 1 1;
+  }
+  50% {
+    opacity: 0.35;
+    scale: 0.62 1;
+  }
+}

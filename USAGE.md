@@ -639,7 +639,14 @@ The homepage and `/schedule/` show **upcoming talks for one semester only**:
 
 1. Take the current calendar semester and list its talks dated today or later.
 2. If that semester has no upcoming talks, roll forward to the next one (Spring → Fall, Fall → next Spring).
-3. If neither has anything scheduled, show a break message — "Taking a Break for the Summer…" before Fall, "…for the Winter…" before Spring.
+3. If neither has anything scheduled, the seminar is on break. The break is named for the semester that just ended: winter after Fall, summer after Spring.
+
+On break, the hero card becomes a postcard (`static/js/render/break-card.js`): a drawn
+scene for the season, "See you in Spring 2027", and a postmark with the finished
+semester's talk count. The counts come from `speakers.csv` — a talk counts if it was
+held (not a holiday row, not called off), a speaker if they have a profile. The schedule
+sections show the one-line "Taking a Break for the Winter…" message. Nothing needs
+editing to start or end a break; it follows from the rows.
 
 The next chronological non-break talk that is not cancelled or postponed is
 highlighted and tagged **Next up**. Talks already past within the displayed semester
@@ -672,6 +679,7 @@ static/js/data/         page-data.js, speakers.js, semester-schedule.js, archive
 static/js/render/notices.js            Front-page notice and hero storm layer for called-off talks
 static/js/render/talk-status-markup.js Shared "Cancelled" tag, reason chip and struck title
 static/js/render/structured-data.js    schema.org Event JSON-LD with eventStatus
+static/js/render/break-card.js         Hero postcard shown between semesters
 static/css/components/notices.css      Styling for all of the above
 static/js/render/       Functions that turn data into markup
 static/js/ui/           Navigation, icons, scroll behavior, reveal.js, chrome.js, lightbox.js
