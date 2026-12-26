@@ -69,3 +69,18 @@ season,name,talk_title,talk_date,description,materials,event_image,location_note
 2026-Fall,🏈,Homecoming — No Classes After 12:00 p.m.,2026-11-20,,,fsu-homecoming.webp
 2026-Fall,🦃,Thanksgiving Holiday — No Classes,2026-11-27,,,thanksgiving.webp
 2026-Fall,Michael Wolfe,Artificial Intelligence for Scientific Discovery,2026-12-04,"Where artificial intelligence is changing how research gets done, from literature synthesis and hypothesis generation through experimental design and analysis — and what it takes institutionally to put those capabilities directly into domain scientists' hands.",,,,,,,2026-12-04_michael_wolfe.webp|Wide; 2026-12-04_michael_wolfe_vertical.webp|Vertical
+2027-Spring,Olmo Zavala Romero,Knowledge Discovery,2027-01-15,"AI is moving from analyzing scientific data to helping decide what to look for in it: searching the literature, proposing hypotheses, recovering equations from measurements and planning experiments. This overview looks at the state of AI for knowledge discovery, and at the harder question of how to tell a real finding from a plausible one. The final topic of the talk is TBD.",
+2027-Spring,Speaker TBA,TBD,2027-01-22,,
+2027-Spring,Speaker TBA,TBD,2027-01-29,,
+2027-Spring,Speaker TBA,TBD,2027-02-05,,
+2027-Spring,Speaker TBA,TBD,2027-02-12,,
+2027-Spring,Luis Enrique Sucar,Causal AI and Probabilistic Machine Learning,2027-02-19,"Machine learning models are good at finding patterns, but a correlation does not say what happens when you intervene. Causal models address this by representing cause and effect explicitly, and probabilistic graphical models provide a language for doing so under uncertainty. Open questions include how to learn causal structure from limited data and how it can help robots and reinforcement learning agents make better decisions. The final topic of the talk is TBD.",
+2027-Spring,Speaker TBA,AIMLx 2027,2027-02-26,,
+2027-Spring,Speaker TBA,TBD,2027-03-05,,
+2027-Spring,Speaker TBA,TBD,2027-03-12,,
+2027-Spring,☀️🍹☀️,Spring Break,2027-03-19,,
+2027-Spring,Thinh Nguyen,AI and Law,2027-03-26,"AI systems are trained on protected works, write software and inform decisions, while the laws that govern them were mostly written with people in mind. Intellectual property, privacy, liability and professional responsibility all raise unsettled questions. This area of work looks at how existing law applies to AI, where it falls short, and how legal practice itself is changing. The final topic of the talk is TBD.",
+2027-Spring,Martin Bauer,AI Capabilities,2027-04-02,"AI systems can now assist with parts of mathematical research, from searching the literature to suggesting and checking arguments. What they can do reliably is still debated, and so are the consequences for how mathematics is done, taught and credited. Related work runs in the other direction, using geometry and shape analysis to build learning methods for data such as 3D surfaces. The final topic of the talk is TBD.",
+2027-Spring,Speaker TBA,TBD,2027-04-09,,
+2027-Spring,MJ Shooshtari,Learning/Unlearning,2027-04-16,"Language models learn from enormous collections of text, and some of what they absorb is private, copyrighted or simply wrong. Machine unlearning tries to remove the influence of selected data without retraining from scratch. The difficulty is showing that something is truly forgotten rather than hidden, and doing it without damaging what the model should still know. The final topic of the talk is TBD.",
+2027-Spring,Speaker TBA,TBD,2027-04-23,,
