@@ -69,10 +69,10 @@ season,name,talk_title,talk_date,description,materials,event_image,location_note
 2026-Fall,🏈,Homecoming — No Classes After 12:00 p.m.,2026-11-20,,,fsu-homecoming.webp
 2026-Fall,🦃,Thanksgiving Holiday — No Classes,2026-11-27,,,thanksgiving.webp
 2026-Fall,Michael Wolfe,Artificial Intelligence for Scientific Discovery,2026-12-04,"Where artificial intelligence is changing how research gets done, from literature synthesis and hypothesis generation through experimental design and analysis — and what it takes institutionally to put those capabilities directly into domain scientists' hands.",,,,,,,2026-12-04_michael_wolfe.webp|Wide; 2026-12-04_michael_wolfe_vertical.webp|Vertical
-2027-Spring,Olmo Zavala Romero,Knowledge Discovery,2027-01-15,"AI is moving from analyzing scientific data to helping decide what to look for in it: searching the literature, proposing hypotheses, recovering equations from measurements and planning experiments. This overview looks at the state of AI for knowledge discovery, and at the harder question of how to tell a real finding from a plausible one. The final topic of the talk is TBD.",
-2027-Spring,Speaker TBA,TBD,2027-01-22,,
-2027-Spring,Speaker TBA,TBD,2027-01-29,,
-2027-Spring,Speaker TBA,TBD,2027-02-05,,
+2027-Spring,Olmo Zavala Romero,Welcome and Planning Session,2027-01-15,,
+2027-Spring,Olmo Zavala Romero,Knowledge Discovery,2027-01-22,"AI is moving from analyzing scientific data to helping decide what to look for in it: searching the literature, proposing hypotheses, recovering equations from measurements and planning experiments. This overview looks at the state of AI for knowledge discovery, and at the harder question of how to tell a real finding from a plausible one. The final topic of the talk is TBD.",
+2027-Spring,Speaker TBA,Discussion: AI and Cybersecurity,2027-01-29,,
+2027-Spring,Tommie Juzek,Model Mechanisms: Which Training Stage Sets a Model's Habits?,2027-02-05,,
 2027-Spring,Speaker TBA,TBD,2027-02-12,,
 2027-Spring,Luis Enrique Sucar,Causal AI and Probabilistic Machine Learning,2027-02-19,"Machine learning models are good at finding patterns, but a correlation does not say what happens when you intervene. Causal models address this by representing cause and effect explicitly, and probabilistic graphical models provide a language for doing so under uncertainty. Open questions include how to learn causal structure from limited data and how it can help robots and reinforcement learning agents make better decisions. The final topic of the talk is TBD.",
 2027-Spring,Speaker TBA,AIMLx 2027,2027-02-26,,
